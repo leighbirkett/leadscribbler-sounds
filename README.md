@@ -27,6 +27,13 @@ They're made small enough for a page to download only the notes its music uses, 
 | Tuba | | pp, mf, ff | Iowa |
 | Vibraphone | with the pedal down | pp, mf, ff | Iowa |
 | Marimba | yarn mallets | pp, mf, ff | Iowa |
+| Alto saxophone | | soft, loud | Karoryfer (Weresax) |
+| Tenor saxophone | without vibrato | soft, loud | VCSL |
+| Baritone saxophone | a 1926 Conn | soft, loud | Karoryfer (Bear Sax) |
+| Lead trumpet | without vibrato | soft, loud | VSCO 2 CE |
+| Trumpet, short notes | staccato | p, mf, f | VSCO 2 CE |
+| Vintage trombone | | p, mp, mf, f | VSCO 2 CE |
+| Choir | singing "ah" | one | Florestan Ahh Choir |
 
 ## Rooms
 
@@ -42,12 +49,17 @@ Musikvereinsaal (as "Concert hall") and St Nicolaes Church.
 - **University of Iowa Electronic Music Studios, Musical Instrument Samples** (theremin.music.uiowa.edu/MIS.html): the
   strings, woodwinds, brass, vibraphone and marimba, recorded in the university's anechoic chamber. The university says
   they "may be downloaded and used for any projects, without restrictions".
+- **Karoryfer Samples** (github.com/sfzinstruments): the alto and baritone saxophones, Weresax and Bear Sax. CC0 1.0.
+- **Versilian Studios** (versilian-studios.com): the lead trumpet, the short trumpet notes and the vintage trombone, from
+  VSCO 2 Community Edition; the tenor saxophone, from the Versilian Community Sample Library (VCSL). Both CC0 1.0. With
+  thanks to Sam Gossner and Simon Dalzell.
+- **Florestan Ahh Choir**, as published on Hugging Face by Nicola Di Salvatore: the choir. CC0 1.0.
 - **Voxengo IM Reverbs** by Aleksey Vaneev (voxengo.com/impulses): the rooms. Free to use for any purpose; shared here
   free of charge, complete and unaltered, with Voxengo's copyright notice and conditions. Aleksey Vaneev keeps all rights
   in them.
 
 Their terms are in `licences/` (and Voxengo's in `rooms/voxengo/license.txt`). The recordings are theirs; this collection
-only prepares the instruments for the web. `iowa_split.py` cuts the Iowa recordings' chromatic runs into single notes
+only prepares the instruments for the web. `add_band.py` prepares the saxes, the lead trumpet, the vintage trombone and the choir. `iowa_split.py` cuts the Iowa recordings' chromatic runs into single notes
 (taking out the anechoic chamber's low rumble), `build_sounds.py` trims each note to its attack, brings it into tune,
 gives held notes a seamless loop and saves it as a small mono MP3, and `levels.py` measures how loud every note sounds
 (in LUFS, over its first moments) and works out the gain that puts it at the loudness of the dynamic it stands for: a

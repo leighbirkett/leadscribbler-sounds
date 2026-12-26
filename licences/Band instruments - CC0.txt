@@ -1,0 +1,11 @@
+The alto, tenor and baritone saxophones, the lead trumpet, the short trumpet notes, the vintage trombone and the choir come from
+these collections, each dedicated to the public domain by its makers under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/legalcode):
+
+  Karoryfer Samples, Weresax       https://github.com/sfzinstruments/karoryfer.weresax
+  Karoryfer Samples, Bear Sax      https://github.com/sfzinstruments/karoryfer.bear-sax
+  Versilian Studios, VSCO 2 CE     https://github.com/sgossner/VSCO-2-CE
+  Versilian Studios, VCSL          https://github.com/sgossner/VCSL
+  Florestan Ahh Choir              https://huggingface.co/datasets/NicolaDiSalvatore/florestan-ahh-choir-soundfont
+
+No credit is required. It is given here with thanks.
