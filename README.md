@@ -34,6 +34,17 @@ They're made small enough for a page to download only the notes its music uses, 
 | Trumpet, short notes | staccato | p, mf, f | VSCO 2 CE |
 | Vintage trombone | | p, mp, mf, f | VSCO 2 CE |
 | Choir | singing "ah" | one | Florestan Ahh Choir |
+| Electric guitar, clean | | p, mf, f | Karoryfer (Black and Green Guitars) |
+| Electric piano | | p, mp, mf, f | jRhodes3d |
+| Vibraphone | soft mallets | p, mf | VCSL |
+
+Drum kits, two or three loudnesses and three takes of every stroke:
+
+| Kit | From |
+| --- | --- |
+| Jazz kit, sticks | Virtuosity Drums (Versilian Studios and Karoryfer) |
+| Jazz kit, brushes | Swirly Drums (Karoryfer) |
+| Rock and pop kit | Gogodze Phu Vol II (Karoryfer) |
 
 ## Rooms
 
@@ -53,13 +64,17 @@ Musikvereinsaal (as "Concert hall") and St Nicolaes Church.
 - **Versilian Studios** (versilian-studios.com): the lead trumpet, the short trumpet notes and the vintage trombone, from
   VSCO 2 Community Edition; the tenor saxophone, from the Versilian Community Sample Library (VCSL). Both CC0 1.0. With
   thanks to Sam Gossner and Simon Dalzell.
+- **Karoryfer Samples and Versilian Studios**: the three drum kits (Virtuosity Drums, played by Austin McMahon; Swirly Drums; Gogodze Phu
+  Vol II) and the clean electric guitar (Black and Green Guitars). CC0 1.0. The vibraphone, from VCSL. CC0 1.0.
+- **jRhodes3d** by Jeff Learman (github.com/sfzinstruments/jlearman.jRhodes3d): the electric piano. Samples CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Changed here: some notes and loudnesses only, trimmed, levelled and saved as MP3.
 - **Florestan Ahh Choir**, as published on Hugging Face by Nicola Di Salvatore: the choir. CC0 1.0.
 - **Voxengo IM Reverbs** by Aleksey Vaneev (voxengo.com/impulses): the rooms. Free to use for any purpose; shared here
   free of charge, complete and unaltered, with Voxengo's copyright notice and conditions. Aleksey Vaneev keeps all rights
   in them.
 
 Their terms are in `licences/` (and Voxengo's in `rooms/voxengo/license.txt`). The recordings are theirs; this collection
-only prepares the instruments for the web. `add_band.py` prepares the saxes, the lead trumpet, the vintage trombone and the choir. `iowa_split.py` cuts the Iowa recordings' chromatic runs into single notes
+only prepares the instruments for the web. `kits.py` prepares the drum kits, the electric guitar, the electric piano and the vibraphone. `add_band.py` prepares the saxes, the lead trumpet, the vintage trombone and the choir. `iowa_split.py` cuts the Iowa recordings' chromatic runs into single notes
 (taking out the anechoic chamber's low rumble), `build_sounds.py` trims each note to its attack, brings it into tune,
 gives held notes a seamless loop and saves it as a small mono MP3, and `levels.py` measures how loud every note sounds
 (in LUFS, over its first moments) and works out the gain that puts it at the loudness of the dynamic it stands for: a

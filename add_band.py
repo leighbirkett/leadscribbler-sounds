@@ -62,12 +62,11 @@ def heard(x, sr):
     return 69 + 12 * np.log2(float(np.median(f)) / 440)
 
 
-man = json.load(open(f'{OUT}/sounds.json')); new = []
-for key, I in BAND.items():
-    S = [(l, os.path.basename(n), y, sr) for l, n, y, sr in choir()] if key == 'choir' else [(l, os.path.basename(p), *B.read_mono(p)) for l, p in files(key)]
+def prepare(key, I, S, OUT, pitch=None):
+    """One instrument's notes, [(layer, name, sound, rate)], tuned, trimmed, looped and saved: its rows in sounds.json."""
     loaded, seen = [], set()
     for l, name, x, sr in S:
-        on = B.onset_of(x, sr); m = heard(x[on:], sr); mid = int(round(m)); c = 100 * (m - mid)
+        on = B.onset_of(x, sr); m = heard(x[on:], sr) if pitch is None else pitch(name, x[on:], sr); mid = int(round(m)); c = 100 * (m - mid)
         if (mid, l) in seen: continue
         seen.add((mid, l))
         if 3 <= abs(c) <= 45:
@@ -82,14 +81,14 @@ for key, I in BAND.items():
         else:
             n = min(len(y), int(I['maxlen'] * sr)); y = y[:n].copy(); f = min(int(.25 * sr), n // 3); y[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
         out = f'{OUT}/{key}/0-{mid}-{l}.mp3'; B.encode(y.astype(np.float32), sr, out); row[3] = B.decoded_onset(out); rows.append(row)
-    man['inst'][key] = {k: I[k] for k in ('id', 'gm', 'name', 'kind', 'layers')} | {'s': sorted(rows)}; new.append(key)
     print(key, len(rows), 'files,', sum(len(r) > 4 for r in rows), 'looped, notes', min(r[1] for r in rows), 'to', max(r[1] for r in rows), 'layers', sorted({r[2] for r in rows}), round(sum(os.path.getsize(f'{OUT}/{key}/{f}') for f in os.listdir(f'{OUT}/{key}')) / 1e6, 1), 'MB', flush=True)
+    return {k: I[k] for k in ('id', 'gm', 'name', 'kind', 'layers')} | {'s': sorted(rows)}
 
-# levelled as levels.py does, the new ones only
-import pyloudnorm as pyln, subprocess
-meter = pyln.Meter(44100, block_size=.4); TH = {1: [], 2: [.45], 3: [.42, .7], 4: [.3, .5, .7]}
-for key in new:
-    I = man['inst'][key]; th = [0.0] + TH[len(I['layers'])] + [1.0]; I['fg'], I['lg'] = {}, []
+
+def level(key, I, OUT):
+    """Levelled as levels.py does, this instrument only."""
+    import pyloudnorm as pyln, subprocess
+    meter = pyln.Meter(44100, block_size=.4); th = [0.0] + {1: [], 2: [.45], 3: [.42, .7], 4: [.3, .5, .7]}[len(I['layers'])] + [1.0]; I['fg'], I['lg'] = {}, []
     for l in range(len(I['layers'])):
         target = -32 + (8 * ((th[l] + th[l + 1]) / 2 - .6) if len(I['layers']) > 1 else 0); g = {}
         for r in (r for r in I['s'] if r[2] == l):
@@ -100,4 +99,11 @@ for key in new:
             if np.isfinite(v): g[f'0-{r[1]}-{l}'] = target - v
         med = float(np.median(list(g.values()))); I['fg'] |= {f: round(max(med - 12, min(med + 12, x)), 1) for f, x in g.items()}; I['lg'].append(round(med, 1))
     print(key, 'layer gains', I['lg'])
-json.dump(man, open(f'{OUT}/sounds.json', 'w'), separators=(',', ':'))
+
+
+if __name__ == '__main__':
+    man = json.load(open(f'{OUT}/sounds.json'))
+    for key, I in BAND.items():
+        S = [(l, os.path.basename(n), y, sr) for l, n, y, sr in choir()] if key == 'choir' else [(l, os.path.basename(p), *B.read_mono(p)) for l, p in files(key)]
+        man['inst'][key] = prepare(key, I, S, OUT); level(key, man['inst'][key], OUT)
+    json.dump(man, open(f'{OUT}/sounds.json', 'w'), separators=(',', ':'))

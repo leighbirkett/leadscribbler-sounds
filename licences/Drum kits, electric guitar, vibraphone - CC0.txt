@@ -1,0 +1,10 @@
+These come from collections dedicated to the public domain by their makers under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/legalcode):
+
+  Virtuosity Drums (jazz kit, sticks)          https://github.com/sfzinstruments/virtuosity_drums
+  Swirly Drums (jazz kit, brushes)             https://github.com/sfzinstruments/karoryfer.swirly-drums
+  Gogodze Phu Vol II (rock and pop kit)        https://github.com/sfzinstruments/karoryfer.gogodze-phu-vol-ii
+  Black and Green Guitars (electric guitar)    https://github.com/sfzinstruments/karoryfer.black-and-green-guitars
+  VCSL (vibraphone)                            https://github.com/sgossner/VCSL
+
+No credit is required. It is given here with thanks.
