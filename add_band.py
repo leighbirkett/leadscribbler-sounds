@@ -62,7 +62,7 @@ def heard(x, sr):
     return 69 + 12 * np.log2(float(np.median(f)) / 440)
 
 
-def prepare(key, I, S, OUT, pitch=None):
+def prepare(key, I, S, OUT, pitch=None, zone=0):
     """One instrument's notes, [(layer, name, sound, rate)], tuned, trimmed, looped and saved: its rows in sounds.json."""
     loaded, seen = [], set()
     for l, name, x, sr in S:
@@ -75,12 +75,12 @@ def prepare(key, I, S, OUT, pitch=None):
     if not loaded: raise SystemExit(f'{key}: nothing found')
     top = len(I['layers']) - 1; gain = .63 / float(np.percentile([np.abs(x).max() for m, l, x, sr, on in loaded if l == top], 75)); rows = []
     for mid, l, x, sr, on in loaded:
-        y = x * gain; pk = np.abs(y).max(); y = y * (.97 / pk) if pk > .97 else y; row = [0, mid, l, 0]
+        y = x * gain; pk = np.abs(y).max(); y = y * (.97 / pk) if pk > .97 else y; row = [zone, mid, l, 0]
         lp = (B.bake_loop(y, sr, on, 'sustain') or B.bake_loop(y, sr, on, 'sustain', short=True)) if I['kind'] == 'sustain' else None
         if lp: y, s, e = lp; row += [int(round(s * 44100 / sr)), int(round(e * 44100 / sr))]
         else:
             n = min(len(y), int(I['maxlen'] * sr)); y = y[:n].copy(); f = min(int(.25 * sr), n // 3); y[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
-        out = f'{OUT}/{key}/0-{mid}-{l}.mp3'; B.encode(y.astype(np.float32), sr, out); row[3] = B.decoded_onset(out); rows.append(row)
+        out = f'{OUT}/{key}/{zone}-{mid}-{l}.mp3'; B.encode(y.astype(np.float32), sr, out); row[3] = B.decoded_onset(out); rows.append(row)
     print(key, len(rows), 'files,', sum(len(r) > 4 for r in rows), 'looped, notes', min(r[1] for r in rows), 'to', max(r[1] for r in rows), 'layers', sorted({r[2] for r in rows}), round(sum(os.path.getsize(f'{OUT}/{key}/{f}') for f in os.listdir(f'{OUT}/{key}')) / 1e6, 1), 'MB', flush=True)
     return {k: I[k] for k in ('id', 'gm', 'name', 'kind', 'layers')} | {'s': sorted(rows)}
 
@@ -92,11 +92,11 @@ def level(key, I, OUT):
     for l in range(len(I['layers'])):
         target = -32 + (8 * ((th[l] + th[l + 1]) / 2 - .6) if len(I['layers']) > 1 else 0); g = {}
         for r in (r for r in I['s'] if r[2] == l):
-            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{OUT}/{key}/0-{r[1]}-{l}.mp3', '-f', 'f32le', '-ac', '1', '-ar', '44100', '-'], capture_output=True, check=True).stdout
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{OUT}/{key}/{r[0]}-{r[1]}-{l}.mp3', '-f', 'f32le', '-ac', '1', '-ar', '44100', '-'], capture_output=True, check=True).stdout
             x = np.frombuffer(raw, np.float32).astype(np.float64); on = int((r[3] or 4) / 1000 * 44100); held = I['kind'] == 'sustain'; seg = x[on + int(.2 * 44100):on + int(1.2 * 44100)] if held else x[on:on + int(.6 * 44100)]
             if len(seg) < .42 * 44100: seg = np.pad(seg, (0, int(.45 * 44100) - len(seg)))
             v = meter.integrated_loudness(seg)
-            if np.isfinite(v): g[f'0-{r[1]}-{l}'] = target - v
+            if np.isfinite(v): g[f'{r[0]}-{r[1]}-{l}'] = target - v
         med = float(np.median(list(g.values()))); I['fg'] |= {f: round(max(med - 12, min(med + 12, x)), 1) for f, x in g.items()}; I['lg'].append(round(med, 1))
     print(key, 'layer gains', I['lg'])
 

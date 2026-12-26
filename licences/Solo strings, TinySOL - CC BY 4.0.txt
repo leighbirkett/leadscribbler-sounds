@@ -1,0 +1,7 @@
+TinySOL: an audio dataset of isolated musical notes, version 6.0
+Carmine-Emanuele Cella, Daniele Ghisi, Vincent Lostanlen, Fabien Levy, Joshua Fineberg, Yan Maresz. Ircam, Paris.
+https://zenodo.org/records/3685367
+
+Licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+
+Changed for this collection: every other note chosen; trimmed, looped and levelled; saved as mono MP3.
