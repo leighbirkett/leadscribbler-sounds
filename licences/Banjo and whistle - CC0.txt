@@ -1,0 +1,4 @@
+Banjo: ganjo, by itsclipping. https://github.com/sfzinstruments/ganjo
+Tin whistle: Baroque Soprano Recorder, Versilian Community Sample Library, Versilian Studios. https://github.com/sgossner/VCSL
+
+Both under Creative Commons CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/legalcode

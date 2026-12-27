@@ -80,7 +80,7 @@ Musikvereinsaal (as "Concert hall") and St Nicolaes Church.
   in them.
 
 Their terms are in `licences/` (and Voxengo's in `rooms/voxengo/license.txt`). The recordings are theirs; this collection
-only prepares the instruments for the web. `kits.py` prepares the drum kits, the electric guitar, the electric piano and the vibraphone. `strings.py` prepares the solo strings. `winds.py` prepares the woodwinds with their breath. `add_band.py` prepares the saxes, the lead trumpet, the vintage trombone and the choir. `iowa_split.py` cuts the Iowa recordings' chromatic runs into single notes
+only prepares the instruments for the web. `kits.py` prepares the drum kits, the electric guitar, the electric piano and the vibraphone. `strings.py` prepares the solo strings. `trad.py` prepares the banjo (ganjo, by itsclipping, CC0 1.0) and the tin whistle (a baroque soprano recorder, Versilian Community Sample Library, CC0 1.0). `winds.py` prepares the woodwinds with their breath. `add_band.py` prepares the saxes, the lead trumpet, the vintage trombone and the choir. `iowa_split.py` cuts the Iowa recordings' chromatic runs into single notes
 (taking out the anechoic chamber's low rumble), `build_sounds.py` trims each note to its attack, brings it into tune,
 gives held notes a seamless loop and saves it as a small mono MP3, and `levels.py` measures how loud every note sounds
 (in LUFS, over its first moments) and works out the gain that puts it at the loudness of the dynamic it stands for: a
