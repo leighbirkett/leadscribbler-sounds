@@ -1,0 +1,7 @@
+FOR PRIVATE TESTING ONLY. Take these out before LeadScribbler is sold or opened to the public.
+
+chanter/, drones/   Uilleann pipes from the WARBL SoundFont by Andrew Mowry, "assembled from public domain samples and those recorded by Andrew Mowry".
+                    GNU General Public License v3: https://github.com/amowry/WARBL2 . Changed: loops carried on, tuned, levelled, saved as MP3 (testpipes.py).
+whistle/            "Irish Tin Whistle in D (Preview)" by Harmonic Frontier Audio, Creative Commons Attribution-NonCommercial 4.0:
+                    https://huggingface.co/datasets/Harmonic-Frontier-Audio/Irish_Tin_Whistle_in_D_Preview , https://creativecommons.org/licenses/by-nc/4.0/
+                    Changed: notes cut out, carried on, tuned, levelled, saved as MP3. No commercial use.
